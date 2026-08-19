@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fair Copy — Find a Professional Book Editor for Your Manuscript</title>
+<meta name="description" content="Your manuscript is finished. Before it reaches readers, explore professional book editors — proofreading, copy editing, line editing, and developmental editing — and find the right fit for your book.">
+<link rel="canonical" href="https://example.com/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fair Copy — Find a Professional Book Editor for Your Manuscript">
+<meta property="og:description" content="Explore professional book editing services and find the right editor for your manuscript, before it reaches readers.">
+<meta property="og:site_name" content="Fair Copy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fair Copy — Find a Professional Book Editor">
+<meta name="twitter:description" content="Explore professional book editing services and find the right editor for your manuscript.">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect width=%2224%22 height=%2224%22 rx=%225%22 fill=%22%236E2A2A%22/><path d=%22M7 6h10v13l-5-3-5 3V6Z%22 fill=%22none%22 stroke=%22%23F6F1E6%22 stroke-width=%221.6%22/></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --ivory:#F6F1E6;
+  --paper:#FFFDF9;
+  --ink:#231D17;
+  --ink-soft:#5C5346;
+  --ink-faint:#8B8172;
+  --line:#E3D9C6;
+  --line-strong:#D2C4AA;
+  --wine:#6E2A2A;
+  --wine-dark:#4E1D1D;
+  --wine-soft:#F1E1DD;
+  --gold:#A07A2E;
+  --gold-soft:#F1E8D2;
+  --radius-sm:5px;
+  --radius-md:10px;
+  --radius-lg:18px;
+  --max:1160px;
+  --font-serif:'Lora', Georgia, serif;
+  --font-body:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:'IBM Plex Mono', ui-monospace, monospace;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important;}
+}
+body{
+  margin:0;background:var(--ivory);color:var(--ink);
+  font-family:var(--font-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:var(--font-serif);font-weight:600;line-height:1.18;margin:0 0 .5em;color:var(--ink);letter-spacing:-.01em;}
+p{margin:0 0 1em;color:var(--ink-soft);}
+a{color:inherit;text-decoration:none;}
+ul{margin:0;padding:0;list-style:none;}
+button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit;}
+img,svg{display:block;max-width:100%;}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px;}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px;}
+.eyebrow{
+  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--wine);display:inline-flex;align-items:center;gap:8px;
+}
+.eyebrow.muted{color:var(--ink-faint);}
+em{font-style:italic;color:var(--wine);}
+
+/* ============================================================
+   REVEAL ANIMATION
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(246,241,230,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+.header-row{display:flex;align-items:center;justify-content:space-between;height:76px;}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-serif);font-size:20px;font-weight:600;}
+.logo-mark{width:30px;height:30px;border-radius:7px;background:var(--wine);display:flex;align-items:center;justify-content:center;flex:none;}
+.logo-mark svg{width:15px;height:15px;}
+nav.main-nav{display:flex;align-items:center;gap:32px;}
+nav.main-nav a{font-size:14.5px;color:var(--ink-soft);transition:color .15s ease;}
+nav.main-nav a:hover{color:var(--wine);}
+.header-actions{display:flex;align-items:center;gap:14px;}
+.hamburger{display:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-strong);align-items:center;justify-content:center;}
+.mobile-nav{display:none;position:fixed;inset:76px 0 0 0;background:var(--ivory);z-index:49;padding:20px 28px;overflow-y:auto;}
+.mobile-nav.open{display:block;}
+.mobile-nav a{display:block;padding:15px 0;border-bottom:1px solid var(--line);font-family:var(--font-serif);font-size:18px;}
+.mobile-nav .btn{margin-top:20px;width:100%;justify-content:center;}
+@media (max-width:880px){
+  nav.main-nav{display:none;}
+  .header-actions .btn-primary{display:none;}
+  .hamburger{display:flex;}
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border-radius:999px;font-size:14.5px;font-weight:600;border:1px solid transparent;transition:transform .15s ease, box-shadow .15s ease, background .15s ease;white-space:nowrap;}
+.btn-primary{background:var(--wine);color:#fff;}
+.btn-primary:hover{background:var(--wine-dark);transform:translateY(-1px);box-shadow:0 12px 24px -14px rgba(78,29,29,.55);}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--line-strong);}
+.btn-outline:hover{border-color:var(--wine);color:var(--wine);transform:translateY(-1px);}
+.btn-ghost{padding:8px 2px;color:var(--wine);font-weight:600;}
+.btn-ghost:hover{text-decoration:underline;}
+.btn svg{width:15px;height:15px;}
+.btn-sm{padding:10px 18px;font-size:13.5px;}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{padding:80px 0 70px;}
+.hero-grid{display:grid;grid-template-columns:1fr .92fr;gap:60px;align-items:center;}
+.hero h1{font-size:clamp(36px,4.8vw,54px);max-width:15ch;}
+.hero .lede{font-size:18px;max-width:48ch;}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;}
+
+/* manuscript proof — signature visual element */
+.proof-panel{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:34px 32px;box-shadow:0 30px 60px -36px rgba(35,29,23,.35);position:relative;
+}
+.proof-panel::before{content:"MANUSCRIPT — PAGE 42";position:absolute;top:-11px;left:32px;background:var(--ivory);padding:0 10px;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;color:var(--ink-faint);}
+.proof-text{font-family:var(--font-serif);font-size:16.5px;line-height:2;color:var(--ink);}
+.proof-text .strike{text-decoration:line-through;text-decoration-color:var(--wine);text-decoration-thickness:1.5px;color:var(--ink-faint);}
+.proof-text .insert{color:var(--wine);position:relative;padding:0 2px;}
+.proof-text .insert::before{content:"⌃";position:absolute;top:-13px;left:2px;font-size:12px;color:var(--wine);}
+.proof-margin{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line-strong);display:flex;gap:12px;align-items:flex-start;}
+.proof-margin .pm-mark{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--wine);color:var(--wine);font-family:var(--font-mono);font-size:11px;display:flex;align-items:center;justify-content:center;flex:none;}
+.proof-margin p{font-family:var(--font-mono);font-size:12.5px;color:var(--wine);margin:0;line-height:1.5;}
+@media (max-width:940px){.hero-grid{grid-template-columns:1fr;}}
+
+/* ============================================================
+   TRUST STRIP
+   ============================================================ */
+.trust-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper);padding:26px 0;}
+.trust-row{display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center;justify-content:center;font-size:13.5px;color:var(--ink-soft);}
+.trust-row span{display:flex;align-items:center;gap:8px;}
+.trust-row svg{width:15px;height:15px;stroke:var(--wine);}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+.section{padding:88px 0;}
+.section.alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.section-head{max-width:62ch;margin-bottom:44px;}
+.section-head h2{font-size:clamp(28px,3.4vw,38px);margin-top:12px;}
+.section-head p{font-size:16px;margin-top:12px;}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+
+/* ============================================================
+   PROBLEM CARDS
+   ============================================================ */
+.card-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.card-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.icon-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-md);padding:26px;transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;}
+.icon-card:hover{transform:translateY(-3px);box-shadow:0 20px 40px -28px rgba(35,29,23,.3);border-color:var(--wine);}
+.icon-card .ic-mark{width:38px;height:38px;border-radius:9px;background:var(--wine-soft);display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+.icon-card .ic-mark svg{width:19px;height:19px;stroke:var(--wine);}
+.icon-card h3{font-size:17.5px;margin-bottom:8px;}
+.icon-card p{font-size:14.5px;margin:0;}
+@media (max-width:940px){.card-grid-3{grid-template-columns:1fr 1fr;}.card-grid-4{grid-template-columns:1fr 1fr;}}
+@media (max-width:600px){.card-grid-3{grid-template-columns:1fr;}.card-grid-4{grid-template-columns:1fr;}}
+
+/* ============================================================
+   EDITING TYPES
+   ============================================================ */
+.type-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.type-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:28px 24px;display:flex;flex-direction:column;gap:12px;position:relative;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.type-card:hover{transform:translateY(-3px);box-shadow:0 22px 44px -28px rgba(35,29,23,.32);border-color:var(--wine);}
+.type-card .tc-num{font-family:var(--font-mono);font-size:11.5px;color:var(--gold);letter-spacing:.06em;}
+.type-card h3{font-size:19px;margin:2px 0 4px;}
+.type-card p{font-size:14px;margin:0;}
+.type-card .tc-for{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-faint);font-family:var(--font-mono);}
+@media (max-width:940px){.type-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:600px){.type-grid{grid-template-columns:1fr;}}
+
+/* ============================================================
+   DECISION GUIDE
+   ============================================================ */
+.guide{border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;background:var(--paper);}
+.guide-row{display:grid;grid-template-columns:1.3fr 1fr auto;gap:18px;align-items:center;padding:22px 26px;border-bottom:1px solid var(--line);}
+.guide-row:last-child{border-bottom:none;}
+.guide-row .g-if{font-size:15px;color:var(--ink);}
+.guide-row .g-if b{color:var(--wine);font-weight:600;}
+.guide-row .g-then{font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.05em;}
+.guide-row .g-result{font-family:var(--font-serif);font-weight:600;font-size:16.5px;color:var(--wine);white-space:nowrap;}
+@media (max-width:760px){.guide-row{grid-template-columns:1fr;gap:6px;}.guide-row .g-result{margin-top:4px;}}
+
+/* ============================================================
+   HOW IT WORKS
+   ============================================================ */
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;background:var(--paper);}
+.step{padding:30px 24px;border-right:1px solid var(--line);}
+.step:last-child{border-right:none;}
+.step .st-num{font-family:var(--font-mono);font-size:12px;color:var(--wine);}
+.step h4{font-size:16.5px;margin:10px 0 6px;}
+.step p{font-size:13.5px;margin:0;}
+@media (max-width:880px){.steps-grid{grid-template-columns:1fr 1fr;}.step{border-bottom:1px solid var(--line);}.step:nth-child(2n){border-right:none;}}
+@media (max-width:560px){.steps-grid{grid-template-columns:1fr;}.step{border-right:none !important;}}
+
+/* ============================================================
+   BENEFITS
+   ============================================================ */
+.benefit-list{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px;}
+.benefit-item{display:flex;gap:14px;align-items:flex-start;}
+.benefit-item .bi-mark{width:26px;height:26px;border-radius:50%;background:var(--wine-soft);display:flex;align-items:center;justify-content:center;flex:none;margin-top:2px;}
+.benefit-item .bi-mark svg{width:13px;height:13px;stroke:var(--wine);}
+.benefit-item h4{font-family:var(--font-body);font-weight:600;font-size:15.5px;margin:0 0 3px;}
+.benefit-item p{font-size:14px;margin:0;}
+@media (max-width:700px){.benefit-list{grid-template-columns:1fr;}}
+
+/* ============================================================
+   CTA BANDS
+   ============================================================ */
+.cta-band{background:var(--wine-dark);color:#fff;border-radius:var(--radius-lg);padding:44px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;}
+.cta-band h3{color:#fff;font-size:26px;margin:0 0 8px;max-width:20ch;}
+.cta-band p{color:#E6D3CE;margin:0;max-width:44ch;font-size:14.5px;}
+.cta-band .btn-primary{background:#fff;color:var(--wine-dark);}
+.cta-band .btn-primary:hover{background:var(--gold-soft);}
+.cta-inline{text-align:center;margin-top:36px;}
+.cta-inline .btn{margin:0 auto;}
+
+/* ============================================================
+   MARKETPLACE SECTION
+   ============================================================ */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+.why-list{display:flex;flex-direction:column;gap:16px;}
+.why-item{display:flex;gap:12px;}
+.why-item .wi-num{font-family:var(--font-mono);color:var(--gold);font-size:13px;flex:none;padding-top:2px;}
+.why-item p{margin:0;font-size:14.5px;}
+.why-item strong{color:var(--ink);}
+@media (max-width:860px){.why-grid{grid-template-columns:1fr;}}
+
+/* ============================================================
+   CATEGORIES
+   ============================================================ */
+.cat-chip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.cat-chip{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-md);
+  padding:20px;transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.cat-chip:hover{transform:translateY(-2px);box-shadow:0 16px 32px -24px rgba(35,29,23,.3);border-color:var(--wine);}
+.cat-chip h4{font-size:15.5px;margin:0 0 6px;}
+.cat-chip p{font-size:13px;margin:0;}
+@media (max-width:880px){.cat-chip-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:560px){.cat-chip-grid{grid-template-columns:1fr;}}
+
+/* ============================================================
+   FAQ ACCORDION
+   ============================================================ */
+.faq-list{max-width:800px;}
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:22px 4px;text-align:left;font-family:var(--font-serif);font-size:17.5px;font-weight:600;color:var(--ink);
+}
+.faq-q svg{width:16px;height:16px;stroke:var(--wine);flex:none;transition:transform .25s ease;}
+.faq-item.open .faq-q svg{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.faq-a-inner{padding:0 4px 22px;}
+.faq-a-inner p{font-size:14.5px;margin:0;max-width:66ch;}
+.faq-item.open .faq-a{max-height:400px;}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer{border-top:1px solid var(--line);background:var(--paper);padding:56px 0 28px;}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:32px;padding-bottom:32px;}
+.footer-brand p{font-size:13.5px;max-width:34ch;margin-top:12px;}
+.footer-col h5{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 14px;}
+.footer-col a{display:block;font-size:14px;color:var(--ink-soft);margin-bottom:10px;transition:color .15s ease;}
+.footer-col a:hover{color:var(--wine);}
+.footer-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-faint);}
+.footer-bottom .disclosure{max-width:62ch;}
+@media (max-width:760px){.footer-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:520px){.footer-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a href="#top" class="logo">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#F6F1E6" stroke-width="1.6"><path d="M7 6h10v13l-5-3-5 3V6Z"/></svg></span>
+      <span>Fair Copy</span>
+    </a>
+    <nav class="main-nav">
+      <a href="#why-editing">Why Editing</a>
+      <a href="#editing-types">Editing Types</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <a href="#" data-affiliate="true" target="_blank" rel="nofollow sponsored noopener" class="btn btn-primary btn-sm">Find a Book Editor</a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" width="17" height="17"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#why-editing">Why Editing</a>
+  <a href="#editing-types">Editing Types</a>
+  <a href="#how-it-works">How It Works</a>
+  <a href="#faq">FAQ</a>
+  <a href="#" data-affiliate="true" target="_blank" rel="nofollow sponsored noopener" class="btn btn-primary">Find a Book Editor</a>
+</div>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal in">
+        <span class="eyebrow">For authors preparing to publish</span>
+        <h1>Your Manuscript Is Finished. Now Make It Reader-Ready.</h1>
+        <p class="lede">You've written the book. Before it reaches readers, a professional editor can catch what's easy to miss after months inside your own manuscript — from stray typos to structural pacing issues.</p>
+        <div class="hero-ctas">
+          <a href="#" data-affiliate="true" target="_blank" rel="nofollow sponsored noopener" class="btn btn-primary">Find a Professional Book Editor <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#editing-types" class="btn btn-outline">See What Editors Can Help With</a>
+        </div>
+      </div>
+
+      <div class="proof-panel reveal in">
+        <p class="proof-text">The rain hadn't stopped <span class="strike">for like</span><span class="insert">in</span> three days, and Mara <span class="strike">was starting to think</span><span class="insert">began to suspect</span> the town wasn't going to dry out before the festival. She checked the sky <span class="strike">again</span> once more, out of habit more than hope.</p>
+        <div class="proof-margin">
+          <span class="pm-mark">¶</span>
+          <p>Tighten filtering language — "was starting to think" softens the sentence. Consider a stronger verb here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUST STRIP ============ -->
+  <section class="trust-strip">
+    <div class="wrap trust-row">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M4 19V6a2 2 0 0 1 2-2h11l3 3v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Fiction, nonfiction, memoir &amp; ebooks</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Editors across genres and specialties</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Compare services before you choose</span>
+    </div>
+  </section>
+
+  <!-- ============ WHY EDITING / PROBLEM SECTION ============ -->
+  <section class="section" id="why-editing">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Why editing matters</span>
+        <h2>Even Strong Manuscripts Can Benefit From a Fresh Set of Eyes.</h2>
+        <p>After months — sometimes years — with the same manuscript, it becomes genuinely difficult to see it the way a first-time reader will. That's not a flaw in your writing. It's just how familiarity works.</p>
+      </div>
+      <div class="card-grid-3">
+        <div class="icon-card reveal">
+          <span class="ic-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 20l4-1 10-10-3-3L5 16l-1 4Z"/></svg></span>
+          <h3>Grammar and typos</h3>
+          <p>Small errors that slip past your own read-throughs, but stand out immediately to a reader.</p>
+        </div>
+        <div class="icon-card reveal">
+          <span class="ic-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 8h10M7 12h6M7 16h8"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg></span>
+          <h3>Repetition and inconsistency</h3>
+          <p>Repeated phrases, shifting details, or inconsistent style that build up unnoticed across a full manuscript.</p>
+        </div>
+        <div class="icon-card reveal">
+          <span class="ic-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6c4-3 8-3 9 0v13c-1-3-5-3-9 0V6Z"/><path d="M21 6c-4-3-8-3-9 0v13c1-3 5-3 9 0V6Z"/></svg></span>
+          <h3>Pacing and structure</h3>
+          <p>Sections that drag, arguments that lose the thread, or a story that needs stronger shape.</p>
+        </div>
+        <div class="icon-card reveal">
+          <span class="ic-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></span>
+          <h3>Awkward wording</h3>
+          <p>Sentences that made sense while writing, but read unevenly to someone encountering them fresh.</p>
+        </div>
+        <div class="icon-card reveal">
+          <span class="ic-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg></span>
+          <h3>Unclear passages</h3>
+          <p>Moments that feel obvious to you because you know the full story — but aren't yet on the page.</p>
+        </div>
+        <div class="icon-card reveal">
+          <span class="ic-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg></span>
+          <h3>Formatting problems</h3>
+          <p>Inconsistent headings, spacing, or layout issues that undercut an otherwise polished manuscript.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EDITING TYPES ============ -->
+  <section class="section alt" id="editing-types">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Editing types, explained</span>
+        <h2>Not All Editing Is the Same.</h2>
+        <p>"Editing" covers a wide range of work, from final typo checks to full manuscript restructuring. Knowing the difference makes it much easier to find the right service.</p>
+      </div>
+      <div class="type-grid">
+        <div class="type-card reveal">
+          <span class="tc-num">01</span>
+          <h3>Proofreading</h3>
+          <p>The final pass. Catches spelling, punctuation, grammar, and typos right before a manuscript goes out into the world.</p>
+          <span class="tc-for">Best for: manuscripts that are essentially finished</span>
+        </div>
+        <div class="type-card reveal">
+          <span class="tc-num">02</span>
+          <h3>Copy Editing</h3>
+          <p>Focuses on clarity, grammar, consistency, and readability at the sentence and paragraph level.</p>
+          <span class="tc-for">Best for: polishing prose that's structurally solid</span>
+        </div>
+        <div class="type-card reveal">
+          <span class="tc-num">03</span>
+          <h3>Line Editing</h3>
+          <p>Works on language, tone, word choice, and how well individual sentences do their job.</p>
+          <span class="tc-for">Best for: writing that feels flat or uneven</span>
+        </div>
+        <div class="type-card reveal">
+          <span class="tc-num">04</span>
+          <h3>Developmental Editing</h3>
+          <p>Addresses the big picture — structure, pacing, organization, characters, or argument.</p>
+          <span class="tc-for">Best for: manuscripts still finding their shape</span>
+        </div>
+      </div>
+      <div class="cta-inline reveal">
+        <a href="#" data-affiliate="true" target="_blank" rel="nofollow sponsored noopener" class="btn btn-primary">Explore Book Editing Services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHICH TYPE DO I NEED ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">A simple guide</span>
+        <h2>Which Type Do I Need?</h2>
+        <p>If you're not sure where to start, match your manuscript's current state to the editing type below.</p>
+      </div>
+      <div class="guide reveal">
+        <div class="guide-row">
+          <span class="g-if">If your manuscript is basically finished but contains <b>errors</b></span>
+          <span class="g-then">You likely need</span>
+          <span class="g-result">Proofreading</span>
+        </div>
+        <div class="guide-row">
+          <span class="g-if">If your writing needs <b>polishing and consistency</b></span>
+          <span class="g-then">You likely need</span>
+          <span class="g-result">Copy Editing</span>
+        </div>
+        <div class="guide-row">
+          <span class="g-if">If sentences feel <b>flat or awkward</b></span>
+          <span class="g-then">You likely need</span>
+          <span class="g-result">Line Editing</span>
+        </div>
+        <div class="guide-row">
+          <span class="g-if">If the manuscript has <b>structural or storytelling</b> problems</span>
+          <span class="g-then">You likely need</span>
+          <span class="g-result">Developmental Editing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BENEFITS ============ -->
+  <section class="section alt">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">What editing can do</span>
+        <h2>What Professional Editing Can Help You Accomplish</h2>
+      </div>
+      <div class="benefit-list">
+        <div class="benefit-item reveal"><span class="bi-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></span><div><h4>Cleaner, clearer writing</h4><p>Sentences that say what you mean, without extra friction for the reader.</p></div></div>
+        <div class="benefit-item reveal"><span class="bi-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></span><div><h4>Greater readability</h4><p>Prose that flows naturally from page to page.</p></div></div>
+        <div class="benefit-item reveal"><span class="bi-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></span><div><h4>Consistent style</h4><p>A voice and formatting that stay steady from the first chapter to the last.</p></div></div>
+        <div class="benefit-item reveal"><span class="bi-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></span><div><h4>Fewer distracting errors</h4><p>Typos and slips that pull readers out of the story or argument, addressed before publication.</p></div></div>
+        <div class="benefit-item reveal"><span class="bi-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></span><div><h4>Stronger presentation</h4><p>A manuscript that reads like it received a genuine final pass.</p></div></div>
+        <div class="benefit-item reveal"><span class="bi-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></span><div><h4>More confidence before publishing</h4><p>Knowing a second set of trained eyes has reviewed the work.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section" id="how-it-works">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>From Manuscript to Editor in Four Steps</h2>
+      </div>
+      <div class="steps-grid reveal">
+        <div class="step"><span class="st-num">01</span><h4>Know What Your Manuscript Needs</h4><p>Use the guide above to identify the type of editing that fits where your project is right now.</p></div>
+        <div class="step"><span class="st-num">02</span><h4>Explore Available Editors</h4><p>Browse book editing services and see the range of specialties and experience on offer.</p></div>
+        <div class="step"><span class="st-num">03</span><h4>Review the Service Details</h4><p>Look closely at each editor's description, experience, and what's included before deciding.</p></div>
+        <div class="step"><span class="st-num">04</span><h4>Choose the Right Fit</h4><p>Select the service that matches your manuscript, your genre, and your goals.</p></div>
+      </div>
+      <div class="cta-inline reveal">
+        <a href="#" data-affiliate="true" target="_blank" rel="nofollow sponsored noopener" class="btn btn-primary">Compare Editing Options <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY A MARKETPLACE ============ -->
+  <section class="section alt">
+    <div class="wrap why-grid">
+      <div class="reveal">
+        <span class="eyebrow">Why explore multiple options</span>
+        <h2>Why Use an Online Marketplace to Find an Editor?</h2>
+        <p>No single editor is the right fit for every manuscript. Browsing a marketplace of editing services lets you compare real options before committing to one.</p>
+      </div>
+      <div class="why-list reveal">
+        <div class="why-item"><span class="wi-num">01</span><p><strong>Different specialties.</strong> Editors who focus on fiction, nonfiction, memoir, or specific genres.</p></div>
+        <div class="why-item"><span class="wi-num">02</span><p><strong>Different service packages.</strong> From a single proofread to a full developmental pass.</p></div>
+        <div class="why-item"><span class="wi-num">03</span><p><strong>Different experience levels.</strong> Options across a range of backgrounds and track records.</p></div>
+        <div class="why-item"><span class="wi-num">04</span><p><strong>Different turnaround times.</strong> Useful if you're working toward a specific publishing date.</p></div>
+        <div class="why-item"><span class="wi-num">05</span><p><strong>Ability to compare.</strong> Read service descriptions side by side before making a decision.</p></div>
+        <div class="why-item"><span class="wi-num">06</span><p><strong>Options across budgets.</strong> Services suited to a range of project sizes and price points.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED CATEGORIES ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Browse by category</span>
+        <h2>Featured Editing Categories</h2>
+      </div>
+      <div class="cat-chip-grid">
+        <a class="cat-chip reveal" href="#" data-affiliate="true" target="_blank" rel="nofollow sponsored noopener"><h4>Fiction Editing</h4><p>For novels, short stories, and narrative work.</p></a>
+        <a class="cat-chip reveal" href="#" data-affiliate="true" target="_blank" rel="nofollow sponsored noopener"><h4>Nonfiction Editing</h4><p>For business books, guides, and informational writing.</p></a>
+        <a class="cat-chip reveal" href="#" data-affiliate="true" target="_blank" rel="nofollow sponsored noopener"><h4>Novel Editing</h4><p>Full-length fiction manuscripts, any genre.</p></a>
+        <a class="cat-chip reveal" href="#" data-affiliate="true" target="_blank" rel="nofollow sponsored noopener"><h4>Memoir Editing</h4><p>For personal, reflective, and life-story writing.</p></a>
+        <a class="cat-chip reveal" href="#" data-affiliate="true" target="_blank" rel="nofollow sponsored noopener"><h4>Ebook Editing</h4><p>Manuscripts headed for digital-first publishing.</p></a>
+        <a class="cat-chip reveal" href="#" data-affiliate="true" target="_blank" rel="nofollow sponsored noopener"><h4>Proofreading</h4><p>A final check before the manuscript goes out.</p></a>
+        <a class="cat-chip reveal" href="#" data-affiliate="true" target="_blank" rel="nofollow sponsored noopener"><h4>Copy Editing</h4><p>Sentence-level clarity, grammar, and consistency.</p></a>
+        <a class="cat-chip reveal" href="#" data-affiliate="true" target="_blank" rel="nofollow sponsored noopener"><h4>Developmental Editing</h4><p>Big-picture structure, pacing, and organization.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MID-PAGE CONVERSION ============ -->
+  <section class="section alt">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <div class="cta-text">
+          <h3>Your Story Is Worth a Professional Final Pass.</h3>
+          <p>If your manuscript is finished but you're not completely confident about putting it in front of readers, exploring professional editing services can be a worthwhile next step.</p>
+        </div>
+        <a href="#" data-affiliate="true" target="_blank" rel="nofollow sponsored noopener" class="btn btn-primary">Explore Book Editing Services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Questions authors ask</span>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list reveal" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q"><span>What is book editing?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Book editing is the process of reviewing and improving a manuscript before publication. It can range from a light proofread to a full developmental pass, depending on what the manuscript needs.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span>What's the difference between proofreading and copy editing?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Proofreading is the final check for spelling, punctuation, and typos right before publication. Copy editing happens earlier and goes further, addressing grammar, clarity, and consistency throughout the manuscript.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span>Do I need developmental editing?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a"><div class="faq-a-inner"><p>If your manuscript still has structural questions — pacing, organization, character arcs, or the strength of your central argument — developmental editing addresses those before finer-level editing begins.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span>Should I edit my book before publishing?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Most authors benefit from at least one round of outside editing. It's very difficult to catch everything in your own manuscript after spending so much time inside it.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span>How do I choose a book editor?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Start with the type of editing your manuscript needs, then compare editors who specialize in your genre. Look closely at their service description, experience, and what's included before deciding.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span>What should I look for when comparing editors?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Relevant genre experience, a clear description of what's included, realistic turnaround times, and a scope that matches what your manuscript actually needs.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span>Is proofreading enough for a finished manuscript?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a"><div class="faq-a-inner"><p>If your manuscript has already been through copy editing (or line/developmental editing, if needed) and only requires a final error check, proofreading alone is often sufficient.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span>Can I find editors for both fiction and nonfiction?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Yes. Editing marketplaces typically include specialists across both fiction and nonfiction, as well as more specific categories like memoir, business writing, or ebooks.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span>How should I prepare my manuscript for an editor?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Finish your own revisions first, format the document consistently, and be ready to briefly describe your goals, genre, and any specific concerns to your editor.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="section alt">
+    <div class="wrap">
+      <div class="cta-band reveal" style="justify-content:center;text-align:center;flex-direction:column;gap:18px;">
+        <div class="cta-text" style="max-width:52ch;">
+          <h3 style="max-width:none;">Give Your Manuscript the Final Polish It Deserves.</h3>
+          <p style="max-width:none;">Explore available services and choose an option that fits your manuscript.</p>
+        </div>
+        <a href="#" data-affiliate="true" target="_blank" rel="nofollow sponsored noopener" class="btn btn-primary">Find a Book Editor on Fiverr <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#F6F1E6" stroke-width="1.6"><path d="M7 6h10v13l-5-3-5 3V6Z"/></svg></span><span>Fair Copy</span></a>
+        <p>A resource for authors exploring professional book editing before their manuscript reaches readers.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Navigate</h5>
+        <a href="#why-editing">Why Editing</a>
+        <a href="#editing-types">Editing Types</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <a href="#" id="disclosureLink">Affiliate Disclosure</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Fair Copy. All rights reserved.</span>
+      <span class="disclosure" id="disclosureText">Disclosure: This page contains affiliate links. If you choose to purchase a service through one of these links, we may earn a commission at no additional cost to you.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ==================================================================================
+   CHANGE YOUR AFFILIATE LINK HERE
+   ----------------------------------------------------------------------------------
+   Paste your Fiverr (or other) affiliate/referral URL below. Every button and card
+   marked data-affiliate="true" on this page will automatically use this link.
+   ================================================================================== */
+const AFFILIATE_LINK = "PASTE_YOUR_FIVERR_AFFILIATE_LINK_HERE";
+
+document.querySelectorAll('[data-affiliate="true"]').forEach(el=>{
+  el.setAttribute('href', AFFILIATE_LINK);
+});
+
+/* Footer year */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* Mobile nav */
+const hamburgerBtn = document.getElementById('hamburgerBtn');
+const mobileNav = document.getElementById('mobileNav');
+hamburgerBtn.addEventListener('click', ()=>{
+  const open = mobileNav.classList.toggle('open');
+  hamburgerBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+document.querySelectorAll('.mobile-nav a').forEach(a=>{
+  a.addEventListener('click', ()=>{ mobileNav.classList.remove('open'); });
+});
+
+/* FAQ accordion */
+document.querySelectorAll('.faq-item').forEach(item=>{
+  const q = item.querySelector('.faq-q');
+  q.addEventListener('click', ()=>{
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i=>{ if(i!==item) i.classList.remove('open'); });
+    item.classList.toggle('open', !isOpen);
+  });
+});
+
+/* Scroll reveal */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
+  });
+}, {threshold:0.12, rootMargin:"0px 0px -60px 0px"});
+revealEls.forEach(el=> io.observe(el));
+
+/* Footer disclosure link scrolls to the disclosure line and briefly highlights it */
+document.getElementById('disclosureLink').addEventListener('click', (e)=>{
+  e.preventDefault();
+  const target = document.getElementById('disclosureText');
+  target.scrollIntoView({behavior:'smooth', block:'center'});
+  target.style.color = 'var(--wine)';
+  setTimeout(()=>{ target.style.color = ''; }, 1600);
+});
+</script>
+</body>
+</html>
